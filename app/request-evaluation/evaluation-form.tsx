@@ -11,6 +11,7 @@ const evaluationSites = [
   { robot: "Allegro Hand", host: "IRIS Lab · ASU", status: "In development · coming soon", available: false },
   { robot: "Dual YAM Robots", host: "GRASP · University of Pennsylvania", status: "In development · coming soon", available: false },
   { robot: "Dual YAM Arms", host: "Embodied Minds Lab · Harvard University", status: "In development · coming soon", available: false },
+  { robot: "Flexiv Arm", host: "MAGIC Lab · National University of Singapore", status: "In development · coming soon", available: false },
 ];
 
 export default function EvaluationForm() {
