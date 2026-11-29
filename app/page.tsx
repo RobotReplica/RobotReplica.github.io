@@ -1,6 +1,31 @@
 const Arrow = () => <span aria-hidden="true">↗</span>;
 
-const sites = [
+const singaporeSite = {
+  number: "SITE 09",
+  status: "In development",
+  host: "MAGIC Lab @ National University of Singapore",
+  hostUrl: "https://magiclab-nus.github.io/",
+  shortHost: "MAGIC Lab · NUS",
+  logo: "/logo-magic-nus.png",
+  location: "Singapore",
+  robot: "Flexiv Arm",
+  benchmark: "RobotReplica Singapore site",
+  image: "/nus-flexiv-arm.webp",
+  imageAlt: "Flexiv robotic arm mounted on a workbench at the NUS MAGIC Lab",
+  imageCredit: null,
+  description: "The MAGIC Lab at NUS is developing a robot manipulation benchmark using a Flexiv arm.",
+  taskSummary: null,
+  facts: ["Flexiv arm", "National University of Singapore", "In development"],
+  maintainers: [
+    { name: "Jiafei Duan", image: "/maintainer-jiafei-duan.jpg", url: "https://jiafei1224.github.io/" },
+    { name: "Keerthi Vasan Murugan", image: null, url: "https://orcid.org/0009-0008-2042-7542" },
+  ],
+  primary: ["Visit MAGIC Lab", "https://magiclab-nus.github.io/"],
+  secondary: ["Meet the team", "https://magiclab-nus.github.io/#team"],
+  tertiary: undefined,
+};
+
+const usSites = [
   {
     number: "SITE 01",
     status: "Accepting evaluations",
@@ -282,6 +307,8 @@ const sites = [
   },
 ];
 
+const sites = [...usSites, singaporeSite];
+
 const steeringCommittee = [
   { name: "Yu Xiang", organization: "IRVL · UT Dallas", image: "/maintainer-yu-xiang.jpg", url: "https://yuxng.github.io/" },
   { name: "Shumo Chu", organization: "General Intelligence Labs", image: "/maintainer-shumo-chu.jpg", url: "https://www.shumochu.com/" },
@@ -383,7 +410,7 @@ export default function Home() {
                     <span>{site.number}: {site.robot}</span><Arrow />
                   </a>
                   <div className="heroPartnerPeople">{site.maintainers.map((person) => (
-                    <a href={person.url} key={person.name} target="_blank" rel="noreferrer" title={person.name}><img src={person.image} alt={person.name} /><span>{person.name}</span></a>
+                    <a href={person.url} key={person.name} target="_blank" rel="noreferrer" title={person.name}>{person.image && <img src={person.image} alt="" />}<span>{person.name}</span></a>
                   ))}</div>
                 </article>
               ))}
@@ -403,14 +430,15 @@ export default function Home() {
               </div>
             </div>
             <div className="partnerMap">
-              <p><span>CURRENT ROBOTREPLICA SITES</span><b>Seven sites across the United States</b></p>
+              <p><span>CURRENT ROBOTREPLICA SITES</span><b>RobotReplica sites worldwide</b></p>
               <div className="partnerMapIntro">
-                <p>Our current network includes seven physical benchmark sites. We welcome additional organizations, robot platforms, and evaluation sites to join RobotReplica.</p>
+                <p>Explore {sites.length} benchmark sites across the United States and Singapore. We welcome new organizations and robot platforms.</p>
                 <a href="#build-a-site">Become a partner <Arrow /></a>
               </div>
+              <div className="partnerMapRegions">
               <div className="partnerMapCanvas">
                 <img src="/us-map-48states.svg?v=3" alt="Map of the contiguous United States with state boundaries" />
-                {sites.map((site) => "coHost" in site ? (
+                {usSites.map((site) => "coHost" in site ? (
                   <div className="mapMarker" key={site.host} style={site.mapPosition} aria-label={`CDFG and Persci, ${site.location}`}>
                     <i aria-hidden="true" />
                     <span>
@@ -425,8 +453,13 @@ export default function Home() {
                   </a>
                 ))}
               </div>
+              <aside className="singaporeInset" aria-label="Singapore site map">
+                <iframe title="Singapore map showing NUS" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=103.72%2C1.24%2C103.95%2C1.45&amp;layer=mapnik&amp;marker=1.2966%2C103.7764" />
+                <a href="#site-09">MAGIC Lab at NUS · Singapore</a>
+              </aside>
+              </div>
               <div className="partnerMapList">
-                {sites.map((site) => "coHost" in site ? (
+                {usSites.map((site) => "coHost" in site ? (
                   <div className="partnerMapListItem" key={site.host}>
                     <i aria-hidden="true" /><span><b className="mapMarkerLinks"><a href={site.hostUrl} target="_blank" rel="noreferrer">CDFG</a><em> + </em><a href={site.coHostUrl} target="_blank" rel="noreferrer">Persci</a><em> · MIT</em></b><small>{site.location}</small></span>
                   </div>
@@ -435,6 +468,7 @@ export default function Home() {
                     <i aria-hidden="true" /><span><b>{site.shortHost}</b><small>{site.location}</small></span>
                   </a>
                 ))}
+                <a href="#site-09"><i aria-hidden="true" /><span><b>{singaporeSite.shortHost}</b><small>{singaporeSite.location}</small></span></a>
               </div>
             </div>
         </div>
@@ -466,14 +500,14 @@ export default function Home() {
       <section className="sites shell" id="sites">
         <div className="sectionHeading row">
           <div><p className="eyebrow">CURRENT SITES</p><h2>Start with the robot<br />you already <em>use.</em></h2></div>
-          <p>Seven organizations are building the first RobotReplica sites. Each site operates its hardware, tasks, and evaluation process; RobotReplica maintains the verified robot-specific leaderboards.</p>
+          <p>Partner teams operate their own hardware, tasks, and evaluation processes. RobotReplica maintains the robot-specific leaderboards.</p>
         </div>
         <div className="siteStack">
           {sites.map((site) => (
             <div className="siteEntry" id={`site-${site.number.slice(-2)}`} key={site.robot}>
             <article className="siteCard">
               <div className={`siteImage${site.image ? " hasImage" : " siteIdentity"}`}>
-                {site.image ? <img src={site.image} alt={site.imageAlt} /> : <div><small>ROBOT</small><strong>SO-101</strong><small>INTELLIGENT ROBOTICS AND VISION LAB / UT DALLAS</small></div>}
+              {site.image ? <img src={site.image} alt={site.imageAlt} /> : <div><small>{site.location}</small><strong>NUS</strong><small>MAGIC LAB</small></div>}
                 <span>{site.number}</span>
                 {site.imageCredit ? <a className="imageCredit" href={site.imageCredit[1]}>{site.imageCredit[0]} <Arrow /></a> : null}
               </div>
@@ -494,7 +528,7 @@ export default function Home() {
                   <p>Site maintainers</p>
                   <div className="maintainerList">{site.maintainers.map((person) => (
                     <a className="maintainer" href={person.url} key={person.name} target="_blank" rel="noreferrer">
-                      <img src={person.image} alt={`${person.name}, maintainer of the ${site.robot} site`} />
+                      {person.image && <img src={person.image} alt="" />}
                       <span><b>{person.name}</b><small>Profile <Arrow /></small></span>
                     </a>
                   ))}</div>
