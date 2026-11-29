@@ -173,6 +173,7 @@ const sites = [
     facts: ["AgileX PiPER", "UCLA", "In development"],
     maintainers: [
       { name: "Qizhao Chen", image: "/maintainer-qizhao-chen.webp", url: "https://practice-lab-ucla.github.io/people/qizhao_chen/" },
+      { name: "Lucas Schweighofer", image: "/maintainer-lucas-schweighofer.jpg", url: "https://practice-lab-ucla.github.io/people/Lucas_Schweighofer/" },
       { name: "Anushri Dixit", image: "/maintainer-anushri-dixit.png", url: "https://practice-lab-ucla.github.io/people/anushri_dixit/" },
     ],
     primary: ["Visit PRACTICE Lab", "https://practice-lab-ucla.github.io/"],
