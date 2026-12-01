@@ -299,6 +299,7 @@ const usSites = [
     maintainers: [
       { name: "Haonan Chen", image: "/maintainer-haonan-chen.jpg", url: "https://haonan16.github.io/" },
       { name: "Anna Mei", image: "/maintainer-anna-mei.jpg", url: "https://annamei1.github.io/" },
+      { name: "Monish Saravana", image: "/maintainer-monish-saravana.png", url: "https://monishsaravana.com/" },
       { name: "Yilun Du", image: "/maintainer-yilun-du.jpg", url: "https://yilundu.github.io/" },
     ],
     primary: ["Visit Embodied Minds Lab", "https://embodied-minds-lab.github.io/"],
