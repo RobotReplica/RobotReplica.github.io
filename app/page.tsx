@@ -17,8 +17,8 @@ const singaporeSite = {
   taskSummary: null,
   facts: ["Flexiv arm", "National University of Singapore", "In development"],
   maintainers: [
-    { name: "Jiafei Duan", image: "/maintainer-jiafei-duan.jpg", url: "https://jiafei1224.github.io/" },
     { name: "Keerthi Vasan Murugan", image: "/maintainer-keerthi-vasan-murugan.jpg", url: "https://orcid.org/0009-0008-2042-7542" },
+    { name: "Jiafei Duan", image: "/maintainer-jiafei-duan.jpg", url: "https://jiafei1224.github.io/" },
   ],
   primary: ["Visit MAGIC Lab", "https://magiclab-nus.github.io/"],
   secondary: ["Meet the team", "https://magiclab-nus.github.io/#team"],
