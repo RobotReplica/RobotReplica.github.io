@@ -4,10 +4,10 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 
 const evaluationSites = [
   { robot: "SO-101", host: "Intelligent Robotics and Vision Lab · UT Dallas", status: "Accepting evaluations", available: true },
+  { robot: "AgileX PiPER", host: "PRACTICE Lab · UCLA", status: "Accepting evaluations", available: true },
   { robot: "OpenArm", host: "General Intelligence Labs", status: "In development · coming soon", available: false },
   { robot: "Tianji Marvin Arms", host: "GRILL · Cornell University", status: "In development · coming soon", available: false },
   { robot: "Franka Panda", host: "CDFG · MIT", status: "In development · coming soon", available: false },
-  { robot: "AgileX PiPER", host: "PRACTICE Lab · UCLA", status: "In development · coming soon", available: false },
   { robot: "Allegro Hand", host: "IRIS Lab · ASU", status: "In development · coming soon", available: false },
   { robot: "Dual YAM Robots", host: "GRASP · University of Pennsylvania", status: "In development · coming soon", available: false },
   { robot: "Dual YAM Arms", host: "Embodied Minds Lab · Harvard University", status: "In development · coming soon", available: false },

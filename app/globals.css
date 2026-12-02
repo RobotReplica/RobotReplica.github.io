@@ -81,6 +81,16 @@
 .heroPartners{max-width:none;margin-top:72px;margin-bottom:0}
 .heroPartners>div:first-of-type{grid-template-columns:repeat(4,1fr)}
 .partnerMapCanvas{max-width:820px}
+.piperLeaderboardDetails{grid-column:1/-1;min-width:0;border-top:1px solid #426098;padding-top:18px}
+.piperLeaderboardDetails summary{width:fit-content;cursor:pointer;background:white;color:var(--navy);border-radius:6px;padding:11px 16px;font-size:13px;font-weight:650}
+.piperLeaderboardDetails[open] summary{margin-bottom:16px}
+.piperResultsScroll{overflow-x:auto}
+.piperResultsScroll table{width:100%;min-width:610px;border-collapse:collapse;font-size:14px}
+.piperResultsScroll caption{caption-side:top;text-align:left;color:#d4e0f3;padding-bottom:14px}
+.piperResultsScroll th,.piperResultsScroll td{padding:12px 10px;border-bottom:1px solid #426098;text-align:right;white-space:nowrap}
+.piperResultsScroll th:first-child{text-align:left}
+.piperResultsScroll thead,.piperResultsScroll tbody tr:nth-child(even){background:#17366f}
+.piperResultsScroll td:last-child{font-weight:700}
 .partnerMapRegions{display:grid;gap:16px;align-items:center}
 .partnerMapRegions .partnerMapCanvas{width:100%}
 .singaporeInset{width:100%;max-width:320px;justify-self:center;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:white}

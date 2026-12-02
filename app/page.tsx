@@ -66,6 +66,41 @@ const usSites = [
   },
   {
     number: "SITE 02",
+    status: "Accepting evaluations",
+    host: "PRACTICE Lab @ UCLA",
+    hostUrl: "https://practice-lab-ucla.github.io/",
+    shortHost: "PRACTICE · UCLA",
+    logo: "/logo-practice-ucla.png",
+    location: "Los Angeles, California",
+    mapPosition: { left: "11%", top: "61%" },
+    robot: "AgileX PiPER",
+    benchmark: "RobotReplica PiPER site",
+    image: "/ucla-piper-workspace.jpg",
+    imageAlt: "AgileX PiPER robot arm in the PRACTICE Lab workspace at UCLA",
+    imageCredit: ["Video frame: PRACTICE Lab at UCLA", "https://practice-lab-ucla.github.io/"],
+    description:
+      "A UCLA-hosted PiPER evaluation site extending the network with a reproducible manipulation benchmark for the compact robot arm.",
+    partnerRole: "Hosts the PiPER manipulation benchmark at UCLA.",
+    taskSummary: {
+      intro: "The PRACTICE Lab evaluates policies on its PiPER robot.",
+      groups: [
+        ["Robot", "AgileX PiPER robot arm"],
+        ["Workspace", "Standardized cameras · Repeatable scenes · Controlled setup"],
+        ["Benchmark", "Contact RobotReplica for task and protocol details"],
+      ],
+    },
+    facts: ["AgileX PiPER", "UCLA", "Accepting evaluations"],
+    maintainers: [
+      { name: "Qizhao Chen", image: "/maintainer-qizhao-chen.webp", url: "https://practice-lab-ucla.github.io/people/qizhao_chen/" },
+      { name: "Lucas Schweighofer", image: "/maintainer-lucas-schweighofer.jpg", url: "https://practice-lab-ucla.github.io/people/Lucas_Schweighofer/" },
+      { name: "Anushri Dixit", image: "/maintainer-anushri-dixit.png", url: "https://practice-lab-ucla.github.io/people/anushri_dixit/" },
+    ],
+    primary: ["Request evaluation", "/request-evaluation?robots=AgileX%20PiPER"],
+    secondary: ["Visit PRACTICE Lab", "https://practice-lab-ucla.github.io/"],
+    tertiary: ["Explore PiPER", "https://global.agilex.ai/products/piper"],
+  },
+  {
+    number: "SITE 03",
     status: "In development",
     host: "General Intelligence Labs",
     hostUrl: "https://www.gilabs.xyz/",
@@ -98,7 +133,7 @@ const usSites = [
     secondary: ["Explore OpenArm", "https://openarm.dev/"],
   },
   {
-    number: "SITE 03",
+    number: "SITE 04",
     status: "In development",
     host: "Generalizable Robot Intelligence and Learning Lab @ Cornell University",
     hostUrl: "https://kuanfang.github.io/join-us.html",
@@ -131,7 +166,7 @@ const usSites = [
     secondary: ["Visit the lab", "https://kuanfang.github.io/join-us.html"],
   },
   {
-    number: "SITE 04",
+    number: "SITE 05",
     status: "In development",
     host: "Computational Design and Fabrication Group @ MIT",
     hostUrl: "https://cdfg.mit.edu/",
@@ -168,40 +203,6 @@ const usSites = [
     primary: ["Visit CDFG", "https://cdfg.mit.edu/"],
     secondary: ["Visit Persci", "https://persci.mit.edu/"],
     tertiary: ["Explore Franka", "https://franka.de/franka-research-3"],
-  },
-  {
-    number: "SITE 05",
-    status: "In development",
-    host: "PRACTICE Lab @ UCLA",
-    hostUrl: "https://practice-lab-ucla.github.io/",
-    shortHost: "PRACTICE · UCLA",
-    logo: "/logo-practice-ucla.png",
-    location: "Los Angeles, California",
-    mapPosition: { left: "11%", top: "61%" },
-    robot: "AgileX PiPER",
-    benchmark: "RobotReplica PiPER site",
-    image: "/ucla-piper-workspace.jpg",
-    imageAlt: "AgileX PiPER robot arm in the PRACTICE Lab workspace at UCLA",
-    imageCredit: ["Video frame: PRACTICE Lab at UCLA", "https://practice-lab-ucla.github.io/"],
-    description:
-      "A UCLA-hosted PiPER evaluation site extending the network with a reproducible manipulation benchmark for the compact robot arm.",
-    partnerRole: "Developing a PiPER site and a new suite of standardized manipulation tasks at UCLA.",
-    taskSummary: {
-      intro: "The PRACTICE Lab team is developing the workspace, task suite, scene specifications, and evaluation protocol for its PiPER robot.",
-      groups: [
-        ["Robot", "AgileX PiPER robot arm"],
-        ["Workspace", "Standardized cameras · Repeatable scenes · Controlled setup"],
-        ["Benchmark", "Task suite and evaluation protocol in development"],
-      ],
-    },
-    facts: ["AgileX PiPER", "UCLA", "In development"],
-    maintainers: [
-      { name: "Qizhao Chen", image: "/maintainer-qizhao-chen.webp", url: "https://practice-lab-ucla.github.io/people/qizhao_chen/" },
-      { name: "Lucas Schweighofer", image: "/maintainer-lucas-schweighofer.jpg", url: "https://practice-lab-ucla.github.io/people/Lucas_Schweighofer/" },
-      { name: "Anushri Dixit", image: "/maintainer-anushri-dixit.png", url: "https://practice-lab-ucla.github.io/people/anushri_dixit/" },
-    ],
-    primary: ["Visit PRACTICE Lab", "https://practice-lab-ucla.github.io/"],
-    secondary: ["Explore PiPER", "https://global.agilex.ai/products/piper"],
   },
   {
     number: "SITE 06",
@@ -331,6 +332,14 @@ const siteBuildingSteps = [
   ["03", "Design the tasks", "Define a diverse benchmark suite—typically around 10 tasks—that reflects the robot’s capabilities and useful manipulation skills."],
   ["04", "Specify the scenes", "Create repeatable scene setups for every task, including object placement and in-distribution and out-of-distribution variations."],
   ["05", "Validate with a policy", "Run a baseline policy across the full suite to verify task feasibility, evaluation criteria, and the end-to-end protocol."],
+];
+
+const piperTasks = ["Buttons", "Markers", "Fruit", "Coaster", "Push", "Avg."];
+const piperResults = [
+  { model: <>π<sub>0.5</sub></>, scores: ["80 / 40", "100 / 20", "100 / 100", "60 / 60", "100 / 80", "88 / 60"] },
+  { model: "GR00T N1.7", scores: ["80 / 0", "100 / 0", "60 / 20", "60 / 0", "60 / 0", "72 / 4"] },
+  { model: "X-VLA", scores: ["60 / 100", "100 / 0", "20 / 20", "40 / 0", "0 / 0", "44 / 24"] },
+  { model: "MolmoAct2", scores: ["60 / 20", "80 / 0", "0 / 20", "0 / 0", "20 / 0", "32 / 8"] },
 ];
 
 const so101Leaders = [
@@ -557,6 +566,46 @@ export default function Home() {
                   ))}
                 </div>
                 <div className="leaderboardFoot"><span>Top 3 · mean ± std · 3 rounds × 5 scenes</span><a className="button leaderboardButton" href="/vla-replica#leaderboard">View full leaderboard <Arrow /></a></div>
+              </section>
+            ) : site.robot === "AgileX PiPER" ? (
+              <section className="siteLeaderboard" id="piper-leaderboard" aria-labelledby="piper-leaderboard-title">
+                <div className="leaderboardIntro">
+                  <p className="eyebrow">LIVE LEADERBOARD</p>
+                  <h3 id="piper-leaderboard-title">AgileX PiPER · UCLA</h3>
+                  <p>Average policy success rates across five benchmark tasks. Ranked by the in-distribution result.</p>
+                </div>
+                <div className="leaderboardTop" aria-label="Ranked PiPER policies">
+                  <div className="leaderboardLabels"><span>Rank / policy</span><span>ID</span><span>OOD</span></div>
+                  {piperResults.map(({ model, scores }, index) => {
+                    const [id, ood] = scores[scores.length - 1].split(" / ");
+                    return (
+                      <div className="leaderRow" key={typeof model === "string" ? model : "pi-0.5"}>
+                        <span className="leaderIdentity"><i>{String(index + 1).padStart(2, "0")}</i><b>{model}</b></span>
+                        <span><small>ID</small>{id}%</span>
+                        <span><small>OOD</small>{ood}%</span>
+                      </div>
+                    );
+                  })}
+                </div>
+                <details className="piperLeaderboardDetails">
+                  <summary>View full leaderboard</summary>
+                  <div className="piperResultsScroll" tabIndex={0} role="region" aria-label="PiPER results table">
+                  <table>
+                    <caption>Adaptation-based VLA evaluation. Success rates on a 0–1 scale are shown as in-distribution (ID) / out-of-distribution (OOD).</caption>
+                    <thead><tr><th scope="col">Model</th>{piperTasks.map(task => <th key={task} scope="col">{task}</th>)}</tr></thead>
+                    <tbody>
+                      {piperResults.map(({ model, scores }) => (
+                        <tr key={typeof model === "string" ? model : "pi-0.5"}>
+                          <th scope="row">{model}</th>
+                          {scores.map((score, index) => (
+                            <td key={piperTasks[index]}>{score.split(" / ").map(value => Number(value) / 100).join(" / ")}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  </div>
+                </details>
               </section>
             ) : null}
             </div>
