@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { piperTasks, PiperResultsTable } from "./results";
+import { PiperResultsTable } from "./results";
+import { EvaluationTasks } from "./evaluation-tasks";
 
 export const metadata: Metadata = {
   title: "AgileX PiPER at UCLA | RobotReplica",
@@ -81,8 +82,7 @@ export default function UclaPiperPage() {
       </section>
 
       <section className="vlaPaperSection shell" id="tasks">
-        <div className="vlaSectionHead"><h2>Manipulation Tasks</h2></div>
-        <ul className="piperTaskList">{piperTasks.slice(0, -1).map(task => <li key={task}>{task}</li>)}</ul>
+        <EvaluationTasks />
       </section>
 
       <section className="vlaPaperSection shell" id="leaderboard">
