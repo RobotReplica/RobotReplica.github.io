@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { PiperReferences, PiperResultsTable } from "./results";
+import { parameterHeaders, parameterRows } from "../vla-replica/training-parameters";
+
+const trainingModels = ["π₀.₅", "GR00T N1.7", "X-VLA", "MolmoAct2-SO100_101"];
+const trainingColumns = trainingModels.map(model => parameterHeaders.indexOf(model));
 import { EvaluationTasks } from "./evaluation-tasks";
 
 export const metadata: Metadata = {
@@ -95,6 +99,26 @@ export default function UclaPiperPage() {
             <PiperResultsTable />
           </div>
         </div>
+        <section className="vlaParameterSection" id="training-details" aria-labelledby="piper-training-title">
+          <div>
+            <p className="eyebrow">TRAINING DETAILS</p>
+            <h3 id="piper-training-title">Training &amp; Model Parameters</h3>
+            <p>Reference settings from the <a style={{ textDecoration: "underline" }} href="/vla-replica#leaderboard">SO-101 benchmark</a>. UCLA PiPER training settings have not been provided.</p>
+          </div>
+          <div className="vlaParameterTable piperParameterTable" tabIndex={0} role="region" aria-labelledby="piper-training-title">
+            <table>
+              <thead><tr><th scope="col">Parameter</th>{trainingModels.map(model => <th key={model} scope="col">{model}</th>)}</tr></thead>
+              <tbody>
+                {parameterRows.map(([parameter, ...values]) => (
+                  <tr key={parameter}>
+                    <th scope="row">{parameter}</th>
+                    {trainingColumns.map((column, index) => <td key={trainingModels[index]}>{values[column]}</td>)}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
         <PiperReferences />
       </section>
 
