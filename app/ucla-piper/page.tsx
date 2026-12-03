@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PiperResultsTable } from "./results";
+import { PiperReferences, PiperResultsTable } from "./results";
 import { EvaluationTasks } from "./evaluation-tasks";
 
 export const metadata: Metadata = {
@@ -95,6 +95,7 @@ export default function UclaPiperPage() {
             <PiperResultsTable />
           </div>
         </div>
+        <PiperReferences />
       </section>
 
       <section className="vlaPaperSection vlaClosing">

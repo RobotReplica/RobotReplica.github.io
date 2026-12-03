@@ -126,8 +126,20 @@
 .piperSceneViews a{display:block;color:var(--navy);font-weight:600}
 .piperSceneViews img{width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--paper);border-radius:5px}
 .piperSceneViews span{display:block;margin-top:4px}
+.piperSceneExamples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:0 20px 20px}
+@media(max-width:700px){.piperSceneExamples{grid-template-columns:1fr}}
+.piperSceneExample p{margin:0 0 6px}
+.piperSceneExample .piperSceneViews{grid-template-columns:repeat(2,minmax(0,1fr))}
+.piperAllScenes{border-top:1px solid var(--line)!important}
+.piperAllScenes summary{background:var(--sky);gap:12px}
+.piperAllScenes summary span::before{content:"+"}
+.piperAllScenes[open] summary span::before{content:"−"}
 .piperRolloutGrid{padding:0 20px 20px}
 .piperRolloutGrid article{min-width:0}
+.piperVideoLinks{white-space:nowrap}
+.vlaTableWrap .piperVideoLinks a{color:#005ac2;font-weight:700;text-decoration:underline;text-underline-offset:.18em}
+.vlaTableWrap .piperVideoLinks a:hover{color:#003f8a}
+.piperVideoLinks a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 @media(max-width:540px){.piperSceneViews{grid-template-columns:1fr}}
 @media(max-width:700px){.piperPhotoGrid{grid-template-columns:1fr}}
 .partnerMapRegions{display:grid;gap:16px;align-items:center}

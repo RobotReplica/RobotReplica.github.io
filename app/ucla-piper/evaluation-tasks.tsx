@@ -92,7 +92,17 @@ export function EvaluationTasks() {
             <h3 id={task.id}>{task.name} <code>{task.id}</code></h3>
             <p><strong>Success criteria</strong> {task.success}</p>
           </header>
-          <div className="vlaFullTable">
+          <div className="piperSceneExamples">
+            {(["ID", "OOD"] as const).map((track, index) => (
+              <div className="piperSceneExample" key={track}>
+                <p><strong>Example · {track} scene 1</strong></p>
+                <p>{task.scenes[0][index]}</p>
+                <SceneViews task={task.name} track={track} scene={1} />
+              </div>
+            ))}
+          </div>
+          <details className="vlaFullTable piperAllScenes">
+            <summary>View all 10 scenes <span aria-hidden="true" /></summary>
             <div className="vlaTableWrap" role="region" aria-labelledby={task.id} tabIndex={0}>
               <table aria-labelledby={task.id}>
                 <thead><tr><th scope="col">Scene</th><th scope="col">ID instruction</th><th scope="col">OOD instruction</th></tr></thead>
@@ -107,7 +117,7 @@ export function EvaluationTasks() {
                 </tbody>
               </table>
             </div>
-          </div>
+          </details>
         </div>
       ))}
     </>
