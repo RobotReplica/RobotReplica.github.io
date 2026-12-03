@@ -47,10 +47,6 @@ export default function UclaPiperPage() {
           {links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
           <a href={requestUrl}>Request evaluation</a>
         </div>
-        <figure className="vlaFigure piperLeadFigure">
-          <img src="/ucla-piper-9725.webp" width={1440} height={1080} alt="PiPER arm and cameras inside the LED-lit light box" />
-          <figcaption>The PiPER tabletop workspace at UCLA.</figcaption>
-        </figure>
       </header>
 
       <section className="vlaPaperSection vlaAbstract" id="overview">
@@ -69,6 +65,10 @@ export default function UclaPiperPage() {
             <p>The light box houses the tabletop scene. Fixed cameras and a wrist-mounted camera provide different views of the workspace.</p>
           </div>
           <div className="piperPhotoGrid">
+            <figure className="vlaFigure">
+              <img src="/ucla-piper-9725.webp" width={1440} height={1080} alt="PiPER arm and cameras inside the LED-lit light box" loading="lazy" />
+              <figcaption>The PiPER tabletop workspace at UCLA.</figcaption>
+            </figure>
             {setupPhotos.map(({ id, caption }) => (
               <figure className="vlaFigure" key={id}>
                 <a href={`/ucla-piper-${id}.webp`}>
