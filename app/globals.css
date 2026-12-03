@@ -176,3 +176,4 @@
 .vlaParameterTable tbody td.featuredParameter{background:#fff!important;color:#4e5b6b!important;font-weight:400!important}
 .vlaParameterTable tbody tr:nth-child(even) td.featuredParameter{background:#f8fafc!important;color:#4e5b6b!important;font-weight:400!important}
 .vlaParameterTable tbody tr:hover td.featuredParameter{background:#eef4fb!important;color:#4e5b6b!important;font-weight:400!important}
+.vlaParameterTable.piperParameterTable table{min-width:680px}
