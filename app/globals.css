@@ -126,6 +126,8 @@
 .piperSceneViews a{display:block;color:var(--navy);font-weight:600}
 .piperSceneViews img{width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--paper);border-radius:5px}
 .piperSceneViews span{display:block;margin-top:4px}
+.piperRolloutGrid{padding:0 20px 20px}
+.piperRolloutGrid article{min-width:0}
 @media(max-width:540px){.piperSceneViews{grid-template-columns:1fr}}
 @media(max-width:700px){.piperPhotoGrid{grid-template-columns:1fr}}
 .partnerMapRegions{display:grid;gap:16px;align-items:center}
