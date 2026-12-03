@@ -91,6 +91,23 @@
 .piperResultsScroll th:first-child{text-align:left}
 .piperResultsScroll thead,.piperResultsScroll tbody tr:nth-child(even){background:#17366f}
 .piperResultsScroll td:last-child{font-weight:700}
+.piperDetails{padding-bottom:72px}
+.piperDetailsHero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(24px,5vw,72px);padding:48px 0}
+.piperDetails h1{font-size:clamp(2.5rem,6vw,5rem);line-height:1;letter-spacing:-.055em;color:var(--navy);margin:0}
+.piperDetails h2{font-size:clamp(1.75rem,4vw,2.5rem);color:var(--navy);margin:0}
+.piperDetails p:not(.eyebrow){line-height:1.6;color:var(--muted);max-width:66ch}
+.piperDetails section{border-top:1px solid var(--line);padding:32px 0}
+.piperDetails figure{margin:0}
+.piperDetails figure img{width:100%;height:auto;border-radius:10px}
+.piperDetails figcaption{font-size:.875rem;color:var(--muted);margin-top:8px}
+.piperPhotoGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.piperTaskList{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.piperTaskList li{background:var(--sky);color:var(--navy);padding:8px 14px;border-radius:6px}
+.piperDetails .heroActions{flex-wrap:wrap;gap:12px}
+.piperLeadFigure{max-width:880px;margin-inline:auto}
+.piperLeadFigure img,.piperPhotoGrid img{height:auto}
+.piperPhotoGrid figcaption{color:#d4e0f3}
+@media(max-width:700px){.piperPhotoGrid{grid-template-columns:1fr}}
 .partnerMapRegions{display:grid;gap:16px;align-items:center}
 .partnerMapRegions .partnerMapCanvas{width:100%}
 .singaporeInset{width:100%;max-width:320px;justify-self:center;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:white}
