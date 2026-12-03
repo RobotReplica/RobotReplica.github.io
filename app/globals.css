@@ -107,6 +107,26 @@
 .piperLeadFigure{max-width:880px;margin-inline:auto}
 .piperLeadFigure img,.piperPhotoGrid img{height:auto}
 .piperPhotoGrid figcaption{color:#d4e0f3}
+.piperTaskScenes{margin-top:24px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:white}
+.piperTaskScenes header{padding:18px 20px}
+.piperTaskScenes header p{margin:8px 0 0;line-height:1.5;color:var(--muted)}
+.piperTaskScenes header strong{color:var(--navy);margin-right:.4em}
+.piperTaskScenes h3{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 14px;color:var(--navy);margin:0;font-size:1.375rem}
+.piperTaskScenes h3 code{display:inline-block;color:var(--muted);font-size:.875rem;overflow-wrap:anywhere}
+.piperTaskScenes .vlaTableWrap table{min-width:0;table-layout:fixed}
+.piperTaskScenes .vlaTableWrap th,.piperTaskScenes .vlaTableWrap td{text-align:left;font-size:.875rem;line-height:1.5;padding:10px 8px}
+.piperTaskScenes .vlaTableWrap th:first-child{min-width:0;width:4rem}
+.piperTaskScenes .vlaFullTable{border:0;border-radius:0}
+.piperTaskScenes .vlaTableWrap thead th:last-child{background:#e2ebf7;border-left:1px solid var(--line)}
+.piperTaskScenes .vlaTableWrap tbody td:last-child{border-left:1px solid var(--line)}
+.piperTaskScenes .vlaTableWrap tbody tr:nth-child(even){background:var(--paper)}
+.piperTaskScenes .vlaTableWrap tbody tr:last-child>*{border-bottom:0}
+.piperTaskScenes .vlaTableWrap tbody td,.piperTaskScenes .vlaTableWrap tbody th{vertical-align:top}
+.piperSceneViews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.piperSceneViews a{display:block;color:var(--navy);font-weight:600}
+.piperSceneViews img{width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--paper);border-radius:5px}
+.piperSceneViews span{display:block;margin-top:4px}
+@media(max-width:540px){.piperSceneViews{grid-template-columns:1fr}}
 @media(max-width:700px){.piperPhotoGrid{grid-template-columns:1fr}}
 .partnerMapRegions{display:grid;gap:16px;align-items:center}
 .partnerMapRegions .partnerMapCanvas{width:100%}
