@@ -29,7 +29,7 @@ export function PiperReferences() {
 
 export function PiperResultsTable() {
   return (
-    <table>
+    <table className="piperScoreTable">
       <caption>Adaptation-based VLA evaluation. Success rates on a 0–1 scale are shown as in-distribution (ID) / out-of-distribution (OOD).</caption>
       <thead><tr><th scope="col">Model</th>{piperTasks.map(task => <th key={task} scope="col">{task}</th>)}<th scope="col">Videos</th></tr></thead>
       <tbody>
@@ -37,7 +37,16 @@ export function PiperResultsTable() {
           <tr key={slug}>
             <th scope="row">{model} <sup className="piperVideoLinks"><a href={`#piper-ref-${slug}`} aria-label={`Reference ${index + 1}`}>[{index + 1}]</a></sup></th>
             {scores.map((score, index) => (
-              <td key={piperTasks[index]}>{score.split(" / ").map(value => Number(value) / 100).join(" / ")}</td>
+              <td key={piperTasks[index]} style={{
+                color: "#142a4d",
+                fontSize: "1.125rem",
+                fontWeight: index === scores.length - 1 ? 800 : 650,
+                backgroundColor: index === scores.length - 1 ? "#eaf2fb" : undefined,
+                fontVariantNumeric: "tabular-nums",
+                whiteSpace: "nowrap",
+              }}>
+                {score.split(" / ").map(value => Number(value) / 100).join(" / ")}
+              </td>
             ))}
             <td>
               <div className="piperVideoLinks">
