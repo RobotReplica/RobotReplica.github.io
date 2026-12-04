@@ -1,4 +1,5 @@
 import { piperResults } from "./ucla-piper/results";
+import { ZeroShotResultsTable } from "./vla-replica/zero-shot-results";
 
 const Arrow = () => <span aria-hidden="true">↗</span>;
 
@@ -12,7 +13,7 @@ const singaporeSite = {
   location: "Singapore",
   robot: "Flexiv Arm",
   benchmark: "RobotReplica Singapore site",
-  image: "/nus-flexiv-arm.webp",
+  image: "/nus-flexiv-workbench.webp",
   imageAlt: "Flexiv robotic arm mounted on a workbench at the NUS MAGIC Lab",
   imageCredit: null,
   description: "The MAGIC Lab at NUS is developing a robot manipulation benchmark using a Flexiv arm.",
@@ -337,6 +338,7 @@ const siteBuildingSteps = [
 ];
 
 
+
 const so101Leaders = [
   { policy: "π₀.₅", id: "53% ± 5%", ood: "39% ± 10%" },
   { policy: "GR00T N1.7", id: "42% ± 6%", ood: "35% ± 0%" },
@@ -562,7 +564,23 @@ export default function Home() {
                 </div>
                 <div className="leaderboardFoot"><span>Top 3 · mean ± std · 3 rounds × 5 scenes</span><a className="button leaderboardButton" href="/vla-replica#leaderboard">View full leaderboard <Arrow /></a></div>
               </section>
-            ) : site.robot === "AgileX PiPER" ? (
+            ) : null}
+            {site.robot === "SO-101" ? (
+              <section className="siteLeaderboard so101ZeroShot" id="so101-zero-shot" aria-labelledby="so101-zero-shot-title">
+                <div className="leaderboardIntro">
+                  <p className="eyebrow">ZERO-SHOT LEADERBOARD</p>
+                  <h3 id="so101-zero-shot-title">SO-101 · Frontier AI models</h3>
+                  <p>Task success rates on a 0–1 scale. The average weights all five tasks equally.</p>
+                </div>
+                <div className="piperResultsScroll" role="region" aria-labelledby="so101-zero-shot-title" tabIndex={0}>
+                  <ZeroShotResultsTable referencePath="/vla-replica" />
+                </div>
+                <div className="leaderboardFoot">
+                  <a className="button leaderboardButton" href="/vla-replica#so101-zero-shot">View zero-shot leaderboard <Arrow /></a>
+                </div>
+              </section>
+            ) : null}
+            {site.robot === "AgileX PiPER" ? (
               <section className="siteLeaderboard" id="piper-leaderboard" aria-labelledby="piper-leaderboard-title">
                 <div className="leaderboardIntro">
                   <p className="eyebrow">LIVE LEADERBOARD</p>

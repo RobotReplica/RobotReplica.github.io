@@ -91,6 +91,9 @@
 .piperResultsScroll th:first-child{text-align:left}
 .piperResultsScroll thead,.piperResultsScroll tbody tr:nth-child(even){background:#17366f}
 .piperResultsScroll td:last-child{font-weight:700}
+.siteLeaderboard.so101ZeroShot{grid-template-columns:minmax(0,1fr);margin-top:16px}
+.so101ZeroShot .piperResultsScroll td{font-variant-numeric:tabular-nums}
+.so101ZeroShot .piperResultsScroll td:last-child{background:#17366f}
 .piperDetails{padding-bottom:72px}
 .piperDetailsHero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(24px,5vw,72px);padding:48px 0}
 .piperDetails h1{font-size:clamp(2.5rem,6vw,5rem);line-height:1;letter-spacing:-.055em;color:var(--navy);margin:0}
