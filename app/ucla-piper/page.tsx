@@ -6,6 +6,7 @@ const trainingModels = ["π₀.₅", "GR00T N1.7", "X-VLA", "MolmoAct2-SO100_101
 const trainingColumns = trainingModels.map(model => parameterHeaders.indexOf(model));
 const piperTrainingOverrides: Record<string, string[]> = {
   "Dataset size": ["250 demos", "250 demos", "250 demos", "250 demos"],
+  "Batch size": ["16", "16", "16", "16"],
   GPUs: ["4", "1", "1", "1"],
   "GPU type": ["A6000 Ada", "A6000 Ada", "A6000 Ada", "A6000 Ada"],
 };
