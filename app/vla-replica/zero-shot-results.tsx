@@ -1,9 +1,9 @@
 const zeroShotTasks = [
-  "Put bowl on coaster",
-  "Fold towel",
-  "Erase whiteboard",
-  "Press button n times",
-  "Put all blocks into box",
+  { label: "Put bowl on coaster", short: "Bowl" },
+  { label: "Fold towel", short: "Towel" },
+  { label: "Erase whiteboard", short: "Erase" },
+  { label: "Press button n times", short: "Button" },
+  { label: "Put all blocks into box", short: "Collect" },
 ];
 const zeroShotResults = [
   { model: "GPT-6.2 Astra", scores: [0.80, 1.00, 0.40, 0.40, 0.00] },
@@ -32,15 +32,15 @@ export function ZeroShotReferences() {
   );
 }
 
-export function ZeroShotResultsTable({ referencePath = "" }: { referencePath?: string }) {
+export function ZeroShotResultsTable({ referencePath = "", compact = false }: { referencePath?: string; compact?: boolean }) {
   return (
     <table>
-      <thead><tr><th scope="col">Model</th>{zeroShotTasks.map(task => <th key={task} scope="col">{task}</th>)}<th scope="col">Avg.</th></tr></thead>
+      <thead><tr><th scope="col">Model</th>{zeroShotTasks.map(({ label, short }) => <th key={label} scope="col" aria-label={compact ? label : undefined} title={compact ? label : undefined}>{compact ? short : label}</th>)}<th scope="col">Avg.</th></tr></thead>
       <tbody>
         {zeroShotResults.map(({ model, scores }, index) => (
           <tr key={model}>
             <th scope="row">{model} <sup><a style={{ textDecoration: "underline" }} href={`${referencePath}#zero-shot-ref-${index + 1}`} aria-label={`Reference for ${model}`}>[{index + 1}]</a></sup></th>
-            {scores.map((score, index) => <td key={zeroShotTasks[index]}>{score.toFixed(2)}</td>)}
+            {scores.map((score, index) => <td key={zeroShotTasks[index].label}>{score.toFixed(2)}</td>)}
             <td>{(scores.reduce((sum, score) => sum + score, 0) / scores.length).toFixed(2)}</td>
           </tr>
         ))}
