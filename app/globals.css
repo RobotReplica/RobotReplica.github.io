@@ -92,6 +92,8 @@
 .piperResultsScroll thead,.piperResultsScroll tbody tr:nth-child(even){background:#17366f}
 .piperResultsScroll td:last-child{font-weight:700}
 .siteLeaderboard.so101ZeroShot{grid-template-columns:minmax(0,1fr);margin-top:16px}
+.so101ZeroShot .piperResultsScroll table{min-width:0}
+@media(max-width:600px){.so101ZeroShot .piperResultsScroll table{font-size:12px}.so101ZeroShot .piperResultsScroll th,.so101ZeroShot .piperResultsScroll td{padding:8px 4px}.so101ZeroShot .piperResultsScroll th:first-child{white-space:normal}}
 .so101ZeroShot .piperResultsScroll td{font-variant-numeric:tabular-nums}
 .so101ZeroShot .piperResultsScroll td:last-child{background:#17366f}
 .piperDetails{padding-bottom:72px}

@@ -573,7 +573,7 @@ export default function Home() {
                   <p>Task success rates on a 0–1 scale. The average weights all five tasks equally.</p>
                 </div>
                 <div className="piperResultsScroll" role="region" aria-labelledby="so101-zero-shot-title" tabIndex={0}>
-                  <ZeroShotResultsTable referencePath="/vla-replica" />
+                  <ZeroShotResultsTable referencePath="/vla-replica" compact />
                 </div>
                 <div className="leaderboardFoot">
                   <a className="button leaderboardButton" href="/vla-replica#so101-zero-shot">View zero-shot leaderboard <Arrow /></a>
