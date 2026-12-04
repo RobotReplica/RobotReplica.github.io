@@ -98,9 +98,8 @@ const usSites = [
       { name: "Lucas Schweighofer", image: "/maintainer-lucas-schweighofer.jpg", url: "https://practice-lab-ucla.github.io/people/Lucas_Schweighofer/" },
       { name: "Anushri Dixit", image: "/maintainer-anushri-dixit.png", url: "https://practice-lab-ucla.github.io/people/anushri_dixit/" },
     ],
-    primary: ["Request evaluation", "/request-evaluation?robots=AgileX%20PiPER"],
-    secondary: ["Visit PRACTICE Lab", "https://practice-lab-ucla.github.io/"],
-    tertiary: ["Site details", "/ucla-piper"],
+    primary: ["Site details", "/ucla-piper"],
+    secondary: ["Request evaluation", "/request-evaluation?robots=AgileX%20PiPER"],
   },
   {
     number: "SITE 03",
@@ -378,7 +377,7 @@ export default function Home() {
             <div className="heroPaths" aria-labelledby="hero-paths-title">
               <div className="heroPathsHeading"><span>CORE ACTIVITIES</span><h2 id="hero-paths-title">What RobotReplica does</h2></div>
               <article><span>01</span><div><small>FOR POLICY DEVELOPERS</small><b>Evaluate submitted policies.</b><p>Researchers submit a policy to a site with matching robot hardware. The volunteer site team runs it on maintained real-world tasks.</p></div></article>
-              <article><span>02</span><div><small>FOR THE ROBOTICS COMMUNITY</small><b>Benchmark public policies.</b><p>RobotReplica proactively evaluates compatible public policies and checkpoints, verifies the results, and maintains robot-specific leaderboards.</p></div></article>
+              <article><span>02</span><div><small>FOR THE ROBOTICS COMMUNITY</small><b>Benchmark robot policies and frontier AI models.</b><p>RobotReplica evaluates compatible public policies and checkpoints and tests frontier AI models zero-shot on real robots. It verifies the results and publishes them on robot-specific leaderboards.</p></div></article>
             </div>
             <div className="heroActions">
               <a className="button primary" href="/request-evaluation">Request evaluations <Arrow /></a>
@@ -541,7 +540,7 @@ export default function Home() {
                 </div>
                 <div className="siteActions">
                   <a className="button primary" href={site.primary[1]}>{site.primary[0]} <Arrow /></a>
-                  <a className={`button ${site.tertiary ? "primary" : "outline"}`} href={site.secondary[1]}>{site.secondary[0]} <Arrow /></a>
+                  {site.secondary && <a className={`button ${site.tertiary ? "primary" : "outline"}`} href={site.secondary[1]}>{site.secondary[0]} <Arrow /></a>}
                   {site.tertiary ? <a className="button outline" href={site.tertiary[1]}>{site.tertiary[0]} <Arrow /></a> : null}
                 </div>
               </div>
