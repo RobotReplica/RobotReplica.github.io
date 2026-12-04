@@ -248,7 +248,7 @@ const usSites = [
     logo: "/logo-grasp-penn.svg",
     location: "Philadelphia, Pennsylvania",
     mapPosition: { left: "82%", top: "40%" },
-    robot: "Dual YAM Robots",
+    robot: "Dual YAM Arms",
     benchmark: "RobotReplica YAM bimanual site",
     image: "/penn-grasp-yam-bimanual.webp",
     imageAlt: "A pair of YAM robots configured for bimanual manipulation at Penn GRASP",
@@ -509,7 +509,7 @@ export default function Home() {
         </div>
         <div className="siteStack">
           {sites.map((site) => (
-            <div className="siteEntry" id={`site-${site.number.slice(-2)}`} key={site.robot}>
+            <div className="siteEntry" id={`site-${site.number.slice(-2)}`} key={site.number}>
             <article className="siteCard">
               <div className={`siteImage${site.image ? " hasImage" : " siteIdentity"}`}>
               {site.image ? <img src={site.image} alt={site.imageAlt} /> : <div><small>{site.location}</small><strong>NUS</strong><small>MAGIC LAB</small></div>}
