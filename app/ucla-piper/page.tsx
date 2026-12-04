@@ -34,7 +34,7 @@ const requestUrl = "/request-evaluation?robots=AgileX%20PiPER";
 
 export default function UclaPiperPage() {
   return (
-    <main className="vlaPage vlaPaperPage">
+    <main className="vlaPage vlaPaperPage piperDetailPage">
       <nav className="nav shell" aria-label="PiPER benchmark navigation">
         <a className="brand" href="/"><i />ROBOT<span>REPLICA</span></a>
         <div className="navLinks">{links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}</div>

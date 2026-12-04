@@ -105,6 +105,9 @@
 .piperTaskList li{background:var(--sky);color:var(--navy);padding:8px 14px;border-radius:6px}
 .piperDetails .heroActions{flex-wrap:wrap;gap:12px}
 .piperLeadFigure{max-width:880px;margin-inline:auto}
+.piperDetailPage .vlaProjectHeader{padding-block:clamp(32px,5vw,64px)}
+.piperDetailPage .vlaProjectHeader .vlaQuickLinks{margin-bottom:0}
+.piperDetailPage .vlaPaperSection{padding-block:clamp(36px,5vw,64px)}
 .piperLeadFigure img,.piperPhotoGrid img{height:auto}
 .piperPhotoGrid figcaption{color:#d4e0f3}
 .piperTaskScenes{margin-top:24px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:white}
