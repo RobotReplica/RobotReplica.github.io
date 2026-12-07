@@ -20,6 +20,7 @@ export default async function ZeroShotVideoPage({ params }: { params: Promise<{ 
       </nav>
       <h1>{result.model} · Zero-shot rollout videos</h1>
       <p>SO-101 benchmark · {Object.values(tasks).flat().length} evaluation runs across {zeroShotTasks.length} tasks</p>
+      <p><strong>Average full episode duration:</strong> {result.averageEpisodeMinutes} minutes. The videos show only frames captured during robot action execution and omit model inference time.</p>
       {zeroShotTasks.map(({ id, label }) => (
         <section className="piperTaskScenes" aria-label={label} key={id}>
           <header><h2>{label}</h2></header>

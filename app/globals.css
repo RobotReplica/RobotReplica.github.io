@@ -104,6 +104,7 @@
 .vlaTableWrap a.zeroShotVideoLink{display:inline-flex;align-items:center;gap:6px;width:auto;height:auto;min-height:34px;padding:5px 12px;border-radius:999px;background:#174ea6;color:#fff;font-size:12px;font-weight:800;white-space:nowrap}
 .vlaTableWrap a.zeroShotVideoLink:hover{background:#103b80;text-decoration:underline}
 .vlaTableWrap a.zeroShotVideoLink:focus-visible{outline:2px solid #174ea6;outline-offset:3px}
+.vlaTableWrap .zeroShotRuntime{white-space:nowrap;font-variant-numeric:tabular-nums}
 .piperDetails{padding-bottom:72px}
 .piperDetailsHero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(24px,5vw,72px);padding:48px 0}
 .piperDetails h1{font-size:clamp(2.5rem,6vw,5rem);line-height:1;letter-spacing:-.055em;color:var(--navy);margin:0}
