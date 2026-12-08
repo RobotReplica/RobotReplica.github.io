@@ -35,14 +35,14 @@ export function ZeroShotReferences() {
 export function ZeroShotResultsTable({ referencePath = "", compact = false }: { referencePath?: string; compact?: boolean }) {
   return (
     <table>
-      <thead><tr><th scope="col">Model</th>{zeroShotTasks.map(({ label, short }) => <th key={label} scope="col" aria-label={compact ? label : undefined} title={compact ? label : undefined}>{compact ? short : label}</th>)}<th scope="col">Avg.</th>{!compact && <><th scope="col" title="Average full episode runtime, including inference">Avg. runtime</th><th scope="col">Video</th></>}</tr></thead>
+      <thead><tr><th scope="col">Model</th>{zeroShotTasks.map(({ label, short }) => <th key={label} scope="col" aria-label={compact ? label : undefined} title={compact ? label : undefined}>{compact ? short : label}</th>)}<th scope="col">Avg.</th><th className="zeroShotRuntimeHeading" scope="col" title="Average full episode runtime, including inference">Avg. runtime</th>{!compact && <th scope="col">Video</th>}</tr></thead>
       <tbody>
         {zeroShotResults.map(({ model, slug, scores, averageEpisodeMinutes }, index) => (
           <tr key={model}>
             <th scope="row">{model} <sup><a style={{ textDecoration: "underline" }} href={`${referencePath}#zero-shot-ref-${index + 1}`} aria-label={`Reference for ${model}`}>[{index + 1}]</a></sup></th>
             {scores.map((score, index) => <td key={zeroShotTasks[index].label}>{score.toFixed(2)}</td>)}
             <td>{(scores.reduce((sum, score) => sum + score, 0) / scores.length).toFixed(2)}</td>
-            {!compact && <td className="zeroShotRuntime">{averageEpisodeMinutes} min</td>}
+            <td className="zeroShotRuntime">{averageEpisodeMinutes} min</td>
             {!compact && <td><div className="videoRuns"><a className="videoLink zeroShotVideoLink" href={`/vla-replica/videos/${slug}`} aria-label={`Watch rollout videos for ${model}`}><span aria-hidden="true">▶</span> Watch rollouts</a></div></td>}
           </tr>
         ))}
