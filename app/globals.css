@@ -100,7 +100,9 @@
 .so101ZeroShot .piperResultsScroll table{min-width:0}
 @media(max-width:600px){.so101ZeroShot .piperResultsScroll table{font-size:12px}.so101ZeroShot .piperResultsScroll th,.so101ZeroShot .piperResultsScroll td{padding:8px 4px}.so101ZeroShot .piperResultsScroll th:first-child{white-space:normal}}
 .so101ZeroShot .piperResultsScroll td{font-variant-numeric:tabular-nums}
-.so101ZeroShot .piperResultsScroll td:last-child{background:#17366f}
+.so101ZeroShot .piperResultsScroll td:nth-last-child(2){background:#17366f;font-weight:700}
+.so101ZeroShot .piperResultsScroll td.zeroShotRuntime{font-weight:inherit}
+.so101ZeroShot .piperResultsScroll th.zeroShotRuntimeHeading{white-space:normal}
 .vlaTableWrap a.zeroShotVideoLink{display:inline-flex;align-items:center;gap:6px;width:auto;height:auto;min-height:34px;padding:5px 12px;border-radius:999px;background:#174ea6;color:#fff;font-size:12px;font-weight:800;white-space:nowrap}
 .vlaTableWrap a.zeroShotVideoLink:hover{background:#103b80;text-decoration:underline}
 .vlaTableWrap a.zeroShotVideoLink:focus-visible{outline:2px solid #174ea6;outline-offset:3px}
