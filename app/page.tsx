@@ -234,6 +234,7 @@ const usSites = [
     facts: ["Allegro Hand", "In-hand reorientation", "In development"],
     maintainers: [
       { name: "Zhixian Xie", image: "/maintainer-zhixian-xie.jpeg", url: "https://zhi-xian-xie.github.io/" },
+      { name: "Vedang Alle", image: "/maintainer-vedang-alle.png", url: "https://vedangalle.github.io/" },
       { name: "Wanxin Jin", image: "/maintainer-wanxin-jin.jpeg", url: "https://search.asu.edu/profile/4837210" },
     ],
     primary: ["Visit IRIS Lab", "https://irislab.tech/"],
